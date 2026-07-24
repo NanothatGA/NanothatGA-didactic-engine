@@ -1,0 +1,8 @@
+{
+  "name": "Didactic AI Tutor",
+  "description": "A pedagogical AI agent that helps users master concepts through cognitive scaffolding.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
