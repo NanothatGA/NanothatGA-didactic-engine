@@ -1,0 +1,36 @@
+name: Validation CI - G-A Globale Innovation
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v4
+
+      - name: Configuration de Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installation des dépendances et outils de contrôle
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8 pytest
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Vérification de la syntaxe (Flake8)
+        run: |
+          # Arrête le build en cas d'erreur de syntaxe ou de variable non définie
+          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+
+      - name: Exécution des tests unitaires (Pytest)
+        run: |
+          # Lance pytest si des tests existent, sinon valide sans erreur
+          pytest || [ $? -eq 5 ]
